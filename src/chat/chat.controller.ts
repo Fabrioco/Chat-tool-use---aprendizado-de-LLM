@@ -2,10 +2,13 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Get,
+  Header,
   HttpCode,
   Post,
 } from '@nestjs/common';
 import { AiService } from '../ai/ai.service.js';
+import { CHAT_PAGE } from './chat.page.js';
 
 interface ChatBody {
   mensagem?: unknown;
@@ -16,6 +19,13 @@ const MAX_CARACTERES = 2000;
 @Controller('chat')
 export class ChatController {
   constructor(private readonly aiService: AiService) {}
+
+  // Página de teste mobile-first. O POST abaixo é o endpoint real do roteiro.
+  @Get()
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  pagina(): string {
+    return CHAT_PAGE;
+  }
 
   @Post()
   @HttpCode(200)
