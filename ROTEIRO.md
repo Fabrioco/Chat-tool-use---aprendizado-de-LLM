@@ -41,19 +41,19 @@ Modelo: `gemini-3.5-flash`. Chave em `GEMINI_API_KEY` no `.env`.
 
 ## Etapa 3: PedidosService
 
-- [ ] `buscarPorId(id)`
-- [ ] `listar(status?)`
-- [ ] Sem lógica de IA aqui, só acesso a dados
+- [x] `buscarPorId(id)`
+- [x] `listar(status?)`
+- [x] Sem lógica de IA aqui, só acesso a dados
 
 **Teste:** chamar os métodos via um endpoint temporário e conferir o retorno.
 
 ## Etapa 4: ToolsService
 
-- [ ] Definir as duas tools no formato da API:
+- [x] Definir as duas tools no formato da API:
   - `buscar_pedido` (parâmetro: `id`)
   - `listar_pedidos` (parâmetro opcional: `status`)
-- [ ] Método `executar(nome, input)` que chama o `PedidosService`
-- [ ] Retornar `{ erro: "..." }` para tool desconhecida ou pedido não encontrado
+- [x] Método `executar(nome, input)` que chama o `PedidosService`
+- [x] Retornar `{ erro: "..." }` para tool desconhecida ou pedido não encontrado
 
 **Teste:** chamar `executar` direto, sem IA, e ver se retorna os dados certos.
 
