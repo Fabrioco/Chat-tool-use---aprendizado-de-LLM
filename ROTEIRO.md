@@ -1,0 +1,99 @@
+# Roteiro: API de Chat com Tool Use (NestJS + Claude)
+
+Projeto de estudo. O objetivo é aprender como um LLM usa tools, não só fazer funcionar.
+
+## Regras para o assistente (OpenCode)
+
+- Siga as etapas **na ordem**. Só avance quando a etapa atual estiver funcionando e eu confirmar.
+- Ao terminar cada etapa, marque o checklist com `[x]` neste arquivo.
+- Explique cada arquivo criado em 2 ou 3 linhas.
+- Não instale dependências além das listadas.
+- Se algo não estiver claro, pergunte antes de decidir.
+- Ao final de cada etapa, diga como eu testo e o que esperar.
+
+## Stack
+
+NestJS, Prisma, PostgreSQL (Docker só pro banco), `@anthropic-ai/sdk`, TypeScript.
+Modelo: `claude-sonnet-5-5`. Chave em `ANTHROPIC_API_KEY` no `.env`.
+
+> Nota de setup: o ID do modelo é lido de `ANTHROPIC_MODEL` (padrão `claude-sonnet-5-5`), para permitir troca sem alterar código. Prisma fixado na versão 6.x para manter o fluxo clássico do roteiro.
+
+---
+
+## Etapa 1: Setup do projeto
+
+- [x] Criar o projeto NestJS
+- [x] `docker-compose.yml` só com o PostgreSQL
+- [x] Configurar `.env` e `.env.example` (`DATABASE_URL`, `ANTHROPIC_API_KEY`)
+- [x] Instalar e inicializar o Prisma
+- [x] Garantir que `.env` está no `.gitignore`
+
+**Teste:** `npm run start:dev` sobe sem erro e o banco conecta.
+
+## Etapa 2: Banco e dados
+
+- [ ] Model `Pedido` (id, cliente, status, total, createdAt)
+- [ ] Rodar a migration
+- [ ] Seed com 10 pedidos variados (status: `em preparo`, `entregue`, `cancelado`)
+- [ ] `PrismaService` e `PedidosModule`
+
+**Teste:** conferir os 10 pedidos no banco (Prisma Studio).
+
+## Etapa 3: PedidosService
+
+- [ ] `buscarPorId(id)`
+- [ ] `listar(status?)`
+- [ ] Sem lógica de IA aqui, só acesso a dados
+
+**Teste:** chamar os métodos via um endpoint temporário e conferir o retorno.
+
+## Etapa 4: ToolsService
+
+- [ ] Definir as duas tools no formato da API:
+  - `buscar_pedido` (parâmetro: `id`)
+  - `listar_pedidos` (parâmetro opcional: `status`)
+- [ ] Método `executar(nome, input)` que chama o `PedidosService`
+- [ ] Retornar `{ erro: "..." }` para tool desconhecida ou pedido não encontrado
+
+**Teste:** chamar `executar` direto, sem IA, e ver se retorna os dados certos.
+
+## Etapa 5: AiService (o loop de tool use)
+
+- [ ] Instanciar o client da Anthropic
+- [ ] Loop:
+  1. Chama o modelo com as tools e o histórico
+  2. Se `stop_reason !== "tool_use"`, retorna o texto final
+  3. Se for `tool_use`, executa cada tool via `ToolsService`
+  4. Devolve os `tool_result` e repete
+- [ ] Limite de 5 iterações
+- [ ] Logar no console cada tool chamada e seus argumentos
+- [ ] Tratar falha da API com erro claro
+
+**Teste:** rodar o service e ver no log o modelo chamando a tool.
+
+## Etapa 6: Endpoint
+
+- [ ] `POST /chat` recebe `{ mensagem }` e retorna `{ resposta }`
+- [ ] Validar o body (mensagem obrigatória e não vazia)
+
+## Etapa 7: Testes manuais com curl
+
+O assistente deve me dar 3 comandos curl e o que esperar de cada:
+
+1. Pergunta que usa `buscar_pedido`
+2. Pergunta que usa `listar_pedidos` com filtro
+3. Pergunta que **não** precisa de tool (o modelo responde direto)
+
+## Etapa 8: Fechamento
+
+- [ ] README curto explicando como rodar o projeto
+- [ ] Resumo do que cada arquivo faz
+- [ ] Lista de ideias para evoluir (histórico de conversa, mais tools, streaming)
+
+---
+
+## Critério de pronto
+
+- `POST /chat` responde corretamente os 3 tipos de pergunta
+- O log mostra as tools sendo chamadas
+- Eu consigo explicar com minhas palavras o loop de tool use
