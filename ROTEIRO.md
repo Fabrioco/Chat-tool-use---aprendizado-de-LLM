@@ -32,10 +32,10 @@ Modelo: `claude-sonnet-5-5`. Chave em `ANTHROPIC_API_KEY` no `.env`.
 
 ## Etapa 2: Banco e dados
 
-- [ ] Model `Pedido` (id, cliente, status, total, createdAt)
-- [ ] Rodar a migration
-- [ ] Seed com 10 pedidos variados (status: `em preparo`, `entregue`, `cancelado`)
-- [ ] `PrismaService` e `PedidosModule`
+- [x] Model `Pedido` (id, cliente, status, total, createdAt)
+- [x] Rodar a migration
+- [x] Seed com 10 pedidos variados (status: `em preparo`, `entregue`, `cancelado`)
+- [x] `PrismaService` e `PedidosModule`
 
 **Teste:** conferir os 10 pedidos no banco (Prisma Studio).
 
