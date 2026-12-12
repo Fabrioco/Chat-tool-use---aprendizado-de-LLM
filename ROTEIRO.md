@@ -73,8 +73,10 @@ Modelo: `gemini-3.5-flash`. Chave em `GEMINI_API_KEY` no `.env`.
 
 ## Etapa 6: Endpoint
 
-- [ ] `POST /chat` recebe `{ mensagem }` e retorna `{ resposta }`
-- [ ] Validar o body (mensagem obrigatória e não vazia)
+- [x] `POST /chat` recebe `{ mensagem }` e retorna `{ resposta }`
+- [x] Validar o body (mensagem obrigatória e não vazia)
+
+> Extra: `GET /chat` serve uma página de chat mobile-first para testar as tools pelo navegador.
 
 ## Etapa 7: Testes manuais com curl
 
