@@ -1,0 +1,22 @@
+# dependências
+/node_modules
+
+# build
+/dist
+/coverage
+*.tsbuildinfo
+
+# variáveis de ambiente
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# SO / editor
+.DS_Store
+.idea
+.vscode
