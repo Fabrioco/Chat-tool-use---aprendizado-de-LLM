@@ -13,10 +13,10 @@ Projeto de estudo. O objetivo é aprender como um LLM usa tools, não só fazer 
 
 ## Stack
 
-NestJS, Prisma, PostgreSQL (Docker só pro banco), `@anthropic-ai/sdk`, TypeScript.
-Modelo: `claude-sonnet-5-5`. Chave em `ANTHROPIC_API_KEY` no `.env`.
+NestJS, Prisma, PostgreSQL (Docker só pro banco), `@google/genai`, TypeScript.
+Modelo: `gemini-3.5-flash`. Chave em `GEMINI_API_KEY` no `.env`.
 
-> Nota de setup: o ID do modelo é lido de `ANTHROPIC_MODEL` (padrão `claude-sonnet-5-5`), para permitir troca sem alterar código. Prisma fixado na versão 6.x para manter o fluxo clássico do roteiro.
+> Nota de setup: o ID do modelo é lido de `GEMINI_MODEL` (padrão `gemini-3.5-flash`), para permitir troca sem alterar código. Prisma fixado na versão 6.x para manter o fluxo clássico do roteiro. A IA usa a Interactions API do Gemini; o equivalente a `tool_use`/`tool_result` é `function_call`/`function_result`.
 
 ---
 
@@ -57,19 +57,19 @@ Modelo: `claude-sonnet-5-5`. Chave em `ANTHROPIC_API_KEY` no `.env`.
 
 **Teste:** chamar `executar` direto, sem IA, e ver se retorna os dados certos.
 
-## Etapa 5: AiService (o loop de tool use)
+## Etapa 5: AiService (o loop de function calling)
 
-- [ ] Instanciar o client da Anthropic
+- [ ] Instanciar o client do Gemini (`@google/genai`)
 - [ ] Loop:
   1. Chama o modelo com as tools e o histórico
-  2. Se `stop_reason !== "tool_use"`, retorna o texto final
-  3. Se for `tool_use`, executa cada tool via `ToolsService`
-  4. Devolve os `tool_result` e repete
+  2. Se não houver `function_call`, retorna o texto final
+  3. Se houver `function_call`, executa cada tool via `ToolsService`
+  4. Devolve os `function_result` e repete
 - [ ] Limite de 5 iterações
 - [ ] Logar no console cada tool chamada e seus argumentos
 - [ ] Tratar falha da API com erro claro
 
-**Teste:** rodar o service e ver no log o modelo chamando a tool.
+**Teste:** rodar o service e ver no log o modelo chamando a function call.
 
 ## Etapa 6: Endpoint
 
@@ -96,4 +96,4 @@ O assistente deve me dar 3 comandos curl e o que esperar de cada:
 
 - `POST /chat` responde corretamente os 3 tipos de pergunta
 - O log mostra as tools sendo chamadas
-- Eu consigo explicar com minhas palavras o loop de tool use
+- Eu consigo explicar com minhas palavras o loop de function calling
