@@ -1,5 +1,10 @@
 import { Module } from '@nestjs/common';
+import { PedidosController } from './pedidos.controller.js';
+import { PedidosService } from './pedidos.service.js';
 
-// O PedidosService e o controller entram na Etapa 3.
-@Module({})
+@Module({
+  controllers: [PedidosController],
+  providers: [PedidosService],
+  exports: [PedidosService],
+})
 export class PedidosModule {}
