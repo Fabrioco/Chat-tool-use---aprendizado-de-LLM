@@ -1,4 +1,4 @@
-// Schema do Prisma. O model Pedido entra na Etapa 2.
+// Schema do Prisma.
 generator client {
   provider = "prisma-client-js"
 }
@@ -6,4 +6,12 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model Pedido {
+  id        Int      @id @default(autoincrement())
+  cliente   String
+  status    String
+  total     Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
 }
