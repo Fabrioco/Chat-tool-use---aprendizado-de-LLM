@@ -59,15 +59,15 @@ Modelo: `gemini-3.5-flash`. Chave em `GEMINI_API_KEY` no `.env`.
 
 ## Etapa 5: AiService (o loop de function calling)
 
-- [ ] Instanciar o client do Gemini (`@google/genai`)
-- [ ] Loop:
+- [x] Instanciar o client do Gemini (`@google/genai`)
+- [x] Loop:
   1. Chama o modelo com as tools e o histórico
   2. Se não houver `function_call`, retorna o texto final
   3. Se houver `function_call`, executa cada tool via `ToolsService`
   4. Devolve os `function_result` e repete
-- [ ] Limite de 5 iterações
-- [ ] Logar no console cada tool chamada e seus argumentos
-- [ ] Tratar falha da API com erro claro
+- [x] Limite de 5 iterações
+- [x] Logar no console cada tool chamada e seus argumentos
+- [x] Tratar falha da API com erro claro
 
 **Teste:** rodar o service e ver no log o modelo chamando a function call.
 
